@@ -20,11 +20,17 @@ Eight participants (instructors, educational-technology designers, engineers) to
 
 | Path | Description |
 |---|---|
+| [`interactive-demo/index.html`](interactive-demo/index.html) | **Try it live in your browser** — a static demo reproducing the dashboard's real interaction, no code required. See [`docs/interactive_demo.md`](docs/interactive_demo.md) |
 | [`figures/fig1_concept_driven_elicitation_design.png`](figures/fig1_concept_driven_elicitation_design.png) | Concept-driven, scenario-based elicitation design (Fig. 1 in the paper) |
 | [`notebook/Educational_AI_Governance_Reflection_Prototype.ipynb`](notebook/Educational_AI_Governance_Reflection_Prototype.ipynb) | Prototype source code (Streamlit app, runs via Google Colab + ngrok) |
 | [`screenshots/`](screenshots/) | Screenshots of the prototype interface in use |
 | [`docs/scenarios_selection_process.md`](docs/scenarios_selection_process.md) | PRISMA-aligned procedure used to curate the 10 governance scenarios from the literature |
 | [`docs/semi_structured_interview_questions.md`](docs/semi_structured_interview_questions.md) | Full interview script and protocol used in the scenario-based sessions |
+| [`docs/interactive_demo.md`](docs/interactive_demo.md) | What the interactive demo shows, what's verbatim vs. illustrative, and how to enable GitHub Pages |
+
+### Try the dashboard without running any code
+
+Don't want to touch the notebook? [`interactive-demo/index.html`](interactive-demo/index.html) reproduces the dashboard's real interaction — describe a scenario, browse all ten governance situations, and see the fully worked AI governance analysis for the example scenario — entirely as a static page. Enable **GitHub Pages** (Settings → Pages → Deploy from branch → `main` → `/ (root)`) to get a shareable link; details in [`docs/interactive_demo.md`](docs/interactive_demo.md).
 
 ### Screenshots
 
