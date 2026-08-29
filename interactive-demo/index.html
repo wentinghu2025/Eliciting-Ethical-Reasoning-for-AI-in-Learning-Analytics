@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Educational AI Governance Reflection Prototype — Interactive Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1B3F73; --blue:#2F6FB0; --tbllight:#EAF3FC; --blockborder:#BFE0FF;
+  --ink:#1C2B3E; --muted:#5A7189; --rule:#D3E2F0; --bg:#F6F9FC; --amber:#F2A33E; --white:#fff;
+  --fate:#0E7A72;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px 80px}
+
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:22px 0 18px;gap:16px;flex-wrap:wrap}
+.brand .eyebrow{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+.brand h1{font-size:21px;font-weight:700;color:var(--navy);margin-top:4px}
+.brand .sub{font-size:13.5px;color:var(--muted);margin-top:2px}
+.gh-link{display:inline-flex;align-items:center;gap:8px;background:var(--navy);color:#fff;text-decoration:none;
+  padding:10px 16px;border-radius:999px;font-size:13.5px;font-weight:600;white-space:nowrap;transition:background .15s}
+.gh-link:hover{background:#0F2C54}
+.gh-link svg{width:18px;height:18px;flex:none}
+
+.notice{background:var(--tbllight);border:1px solid var(--blockborder);border-radius:10px;padding:14px 18px;
+  font-size:13.5px;line-height:1.5;color:var(--muted);margin-bottom:22px}
+.notice b{color:var(--navy)}
+.notice a{color:var(--blue);font-weight:600}
+
+.searchbox{background:var(--white);border:1px solid var(--rule);border-radius:10px;padding:16px 18px;margin-bottom:24px}
+.searchbox label{display:block;font-size:13px;font-weight:600;color:var(--navy);margin-bottom:8px}
+.searchbox input{width:100%;font-family:inherit;font-size:14px;padding:10px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--bg)}
+.matchresult{margin-top:10px;font-size:13px;padding:8px 12px;border-radius:8px;background:#EAF6EF;border:1px solid #BFE3CD;color:#22623A;display:none}
+.searchnote{font-size:11.5px;color:var(--muted);margin-top:8px;font-style:italic}
+
+.scard{background:var(--white);border:1px solid var(--rule);border-radius:12px;padding:18px 20px;margin-bottom:14px;transition:border-color .15s}
+.scard.matched{border-color:var(--blue);box-shadow:0 4px 14px rgba(27,63,115,.12)}
+.scard .stitle{font-size:16px;font-weight:700;color:var(--ink)}
+.scard .stitle span{color:var(--blue);font-weight:700}
+.scard .meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px;font-size:12.5px;color:var(--muted)}
+.scard .meta b{color:var(--ink);font-weight:600}
+.scard .desc{font-size:13.5px;line-height:1.45;margin-top:10px}
+.scard .tags{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--tbllight);color:var(--blue);border:1px solid var(--blockborder)}
+.genbtn{margin-top:14px;background:var(--white);border:1px solid var(--rule);color:var(--navy);font-family:inherit;
+  font-size:13px;font-weight:600;padding:9px 16px;border-radius:8px;cursor:pointer}
+.genbtn:hover{border-color:var(--blue);color:var(--blue)}
+
+.result{display:none;margin-top:16px;border-top:1px solid var(--rule);padding-top:16px}
+.result .ki{font-size:14px;line-height:1.5;margin-bottom:12px}
+.result .lbl{font-size:12px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.03em;margin-bottom:6px}
+.result ul.risks{list-style:none;margin-bottom:12px}
+.result ul.risks li{font-size:13.5px;line-height:1.5;margin-bottom:3px}
+.result ol.recs{margin:0 0 12px 18px;font-size:13.5px;line-height:1.5}
+.detailtoggle{font-size:12.5px;color:var(--blue);font-weight:600;cursor:pointer;display:inline-block;margin-bottom:10px}
+.detailbody{display:none;background:var(--tbllight);border:1px solid var(--blockborder);border-radius:8px;padding:12px 14px;font-size:13px;line-height:1.5;margin-bottom:14px;color:var(--ink)}
+.scorewrap{margin-top:6px}
+.scorerow{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.scorerow .n{font-size:12.5px;font-weight:600;flex:0 0 100px;color:var(--navy)}
+.scorerow .track{flex:1;height:9px;background:#E3ECF5;border-radius:5px;overflow:hidden}
+.scorerow .fill{height:100%;background:var(--fate)}
+.scorerow .v{font-size:12px;font-weight:600;color:var(--fate);flex:0 0 28px;text-align:right}
+
+.placeholder{font-size:13px;color:var(--muted);line-height:1.55}
+.placeholder a{color:var(--blue);font-weight:600}
+
+footer{margin-top:32px;padding-top:18px;border-top:1px solid var(--rule);font-size:12.5px;color:var(--muted);text-align:center}
+footer a{color:var(--blue)}
+
+.cat-h{font-size:12.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin:22px 0 10px}
+.cat-h:first-of-type{margin-top:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <div class="brand">
+      <div class="eyebrow">ECTEL 2026 · Poster &amp; Demo</div>
+      <h1>Educational AI Governance Reflection Prototype</h1>
+      <div class="sub">Interactive demo — Eliciting Ethical Reasoning for AI in Learning Analytics</div>
+    </div>
+    <a class="gh-link" href="https://github.com/wentinghu2025/Eliciting-Ethical-Reasoning-for-AI-in-Learning-Analytics" target="_blank" rel="noopener">
+      <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      View source on GitHub
+    </a>
+  </div>
+
+  <div class="notice">
+    This is a <b>static, illustrative demo</b> reproducing the dashboard's real interaction — describe a situation, browse the ten scenarios, click "Generate AI Governance Analysis" — without requiring readers to run any code. The fully worked example (<b>SC01</b>) shows the model's actual captured output; the other nine scenarios show their real descriptions and FATE tags with a note on where to generate the live analysis.
+    Full source, the interview protocol, and the scenario-selection process are in the <a href="https://github.com/wentinghu2025/Eliciting-Ethical-Reasoning-for-AI-in-Learning-Analytics" target="_blank" rel="noopener">GitHub repository</a>.
+  </div>
+
+  <div class="searchbox">
+    <label for="searchInput">Describe an educational AI scenario (optional)</label>
+    <input type="text" id="searchInput" placeholder="e.g. a system that tracks student location on campus…" oninput="matchScenario()">
+    <div class="matchresult" id="matchResult"></div>
+    <div class="searchnote">Simplified keyword matching for this static demo. The live prototype uses sentence-transformer embeddings (all-MiniLM-L6-v2) + cosine similarity — see the notebook.</div>
+  </div>
+
+  <div id="scenarioList"></div>
+
+  <footer>
+    Built for ECTEL 2026 · Wenting Sun, Humboldt-Universität zu Berlin ·
+    <a href="https://github.com/wentinghu2025/Eliciting-Ethical-Reasoning-for-AI-in-Learning-Analytics" target="_blank" rel="noopener">github.com/wentinghu2025</a>
+  </footer>
+</div>
+
+<script>
+const scenarios = [
+  { id:"SC01", title:"Multimodal Classroom Analytics", category:"Data Collection",
+    text:"Classroom analytics systems collect LMS logs, audio and video recordings to analyze engagement.",
+    tags:["Privacy","Transparency","Ethics"], full:true,
+    result:{
+      insight:"Multimodal classroom analytics enhance engagement insights but require careful governance to balance educational value with ethical risks.",
+      risks:["⚠️ Privacy violations from audio/video data collection.","⚠️ Bias in algorithmic engagement metrics affecting student evaluation.","⚠️ Lack of transparency in data usage and AI decision-making."],
+      recs:["Implement strict data anonymization and consent protocols.","Conduct regular audits for algorithmic fairness and accuracy.","Establish clear policies for data retention, access, and student opt-out options."],
+      detail:"Multimodal systems risk normalizing surveillance in education, eroding trust if mishandled. Privacy risks are highest due to sensitive data types, while fairness gaps may arise from biased training data. Transparent governance frameworks, stakeholder collaboration, and accountability mechanisms are critical to ensure equitable use and compliance with regulations like FERPA/GDPR. Balancing innovation with ethical safeguards will define the success of these tools.",
+      scores:{Privacy:5,Fairness:4,Transparency:4,Accountability:3}
+    }
+  },
+  { id:"SC02", title:"Smart Campus Location Tracking", category:"Data Collection",
+    text:"Universities collect GPS data from student devices to monitor attendance.", tags:["Privacy","Surveillance","Transparency"], full:false },
+  { id:"SC03", title:"Instructor Access to Behavioral Data", category:"Data Collection",
+    text:"Learning systems provide instructors dashboards showing student activity.", tags:["Privacy","Power","Transparency"], full:false },
+  { id:"SC04", title:"Student Dropout Prediction", category:"Predictive Analytics",
+    text:"AI models predict which students may drop out.", tags:["Fairness","Bias","Accountability"], full:false },
+  { id:"SC05", title:"Academic Performance Prediction", category:"Predictive Analytics",
+    text:"Administrative data used to predict academic success.", tags:["Fairness","Transparency"], full:false },
+  { id:"SC06", title:"Bias in Intelligent Tutoring", category:"Predictive Analytics",
+    text:"Tutoring systems analyze interaction data to personalize learning.", tags:["Fairness","Bias","Transparency"], full:false },
+  { id:"SC07", title:"MOOC Essay Dataset Reuse", category:"Data Reuse",
+    text:"Researchers reuse student essays to analyze AI writing impact.", tags:["Consent","Privacy","Data Reuse"], full:false },
+  { id:"SC08", title:"Synthetic Educational Data", category:"Data Reuse",
+    text:"Synthetic datasets generated from student data.", tags:["Privacy","Fairness"], full:false },
+  { id:"SC09", title:"Differential Privacy in Learning Analytics", category:"Data Reuse",
+    text:"Learning analytics uses differential privacy to protect student data.", tags:["Privacy","Data Utility"], full:false },
+  { id:"SC10", title:"Privacy-Personalization Tradeoff", category:"Personalization",
+    text:"Tutoring systems collect detailed learner data for personalization.", tags:["Privacy","Personalization"], full:false },
+];
+
+const listEl = document.getElementById('scenarioList');
+let lastCategory = null;
+scenarios.forEach((s, i) => {
+  if (s.category !== lastCategory) {
+    const h = document.createElement('div');
+    h.className = 'cat-h';
+    h.textContent = s.category;
+    listEl.appendChild(h);
+    lastCategory = s.category;
+  }
+  const card = document.createElement('div');
+  card.className = 'scard';
+  card.id = 'card-' + s.id;
+  card.innerHTML = `
+    <div class="stitle"><span>${s.id}</span> | ${s.title}</div>
+    <div class="desc">📋 <b>Scenario Description:</b><br>${s.text}</div>
+    <div class="tags">⚖️ ${s.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+    <button class="genbtn" onclick="generate('${s.id}')">Generate AI Governance Analysis</button>
+    <div class="result" id="result-${s.id}"></div>
+  `;
+  listEl.appendChild(card);
+});
+
+function generate(id){
+  const s = scenarios.find(x => x.id === id);
+  const el = document.getElementById('result-' + id);
+  el.style.display = 'block';
+
+  if (!s.full) {
+    el.innerHTML = `<div class="placeholder">This analysis is generated live by the model (Groq API) and isn't pre-baked into this static demo.<br><br>
+      <a href="https://github.com/wentinghu2025/Eliciting-Ethical-Reasoning-for-AI-in-Learning-Analytics/blob/main/notebook/Educational_AI_Governance_Reflection_Prototype.ipynb" target="_blank" rel="noopener">Open the notebook on GitHub</a> to run it yourself, or see the fully worked <a href="#card-SC01" onclick="document.getElementById('card-SC01').scrollIntoView({behavior:'smooth'})">SC01 example</a> above.</div>`;
+    return;
+  }
+
+  const r = s.result;
+  const detailId = 'detail-' + id;
+  el.innerHTML = `
+    <div class="ki">${r.insight}</div>
+    <div class="lbl">Core risks</div>
+    <ul class="risks">${r.risks.map(x => `<li>${x}</li>`).join('')}</ul>
+    <div class="lbl">Governance recommendations</div>
+    <ol class="recs">${r.recs.map(x => `<li>${x}</li>`).join('')}</ol>
+    <div class="detailtoggle" onclick="toggleDetail('${detailId}')">▸ View detailed analysis</div>
+    <div class="detailbody" id="${detailId}">${r.detail}</div>
+    <div class="lbl">AI governance risk score</div>
+    <div class="scorewrap">
+      ${Object.entries(r.scores).map(([k,v]) => `
+        <div class="scorerow"><span class="n">${k}</span><span class="track"><span class="fill" style="width:${v/5*100}%"></span></span><span class="v">${v}/5</span></div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function toggleDetail(id){
+  const d = document.getElementById(id);
+  d.style.display = d.style.display === 'block' ? 'none' : 'block';
+}
+
+function matchScenario(){
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  const resultEl = document.getElementById('matchResult');
+  document.querySelectorAll('.scard').forEach(c => c.classList.remove('matched'));
+  if (q.length < 4) { resultEl.style.display = 'none'; return; }
+
+  const words = q.split(/\s+/).filter(w => w.length > 2);
+  let best = null, bestScore = 0;
+  scenarios.forEach(s => {
+    const hay = (s.title + ' ' + s.text + ' ' + s.tags.join(' ')).toLowerCase();
+    let score = 0;
+    words.forEach(w => { if (hay.includes(w)) score++; });
+    if (score > bestScore) { bestScore = score; best = s; }
+  });
+
+  if (best && bestScore > 0) {
+    resultEl.style.display = 'block';
+    resultEl.textContent = `✓ Closest match: ${best.id} | ${best.title}`;
+    document.getElementById('card-' + best.id).classList.add('matched');
+    document.getElementById('card-' + best.id).scrollIntoView({behavior:'smooth', block:'center'});
+  } else {
+    resultEl.style.display = 'block';
+    resultEl.textContent = 'No close match found among the ten scenarios.';
+  }
+}
+</script>
+</body>
+</html>
