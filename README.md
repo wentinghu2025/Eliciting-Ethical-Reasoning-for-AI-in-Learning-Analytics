@@ -20,7 +20,8 @@ Eight participants (instructors, educational-technology designers, engineers) to
 
 | Path | Description |
 |---|---|
-| [`interactive-demo/index.html`](interactive-demo/index.html) | **Try it live in your browser** — a static demo reproducing the dashboard's real interaction, no code required. See [`docs/interactive_demo.md`](docs/interactive_demo.md) |
+| 🔗 **[Open the live interactive demo](https://wentinghu2025.github.io/Eliciting-Ethical-Reasoning-for-AI-in-Learning-Analytics/interactive-demo/)** | **Click here to try it in your browser** — no code required |
+| [`interactive-demo/index.html`](interactive-demo/index.html) | Source code for the demo above. *(Clicking this shows the code, not the running page — use the link above to actually open it)* See [`docs/interactive_demo.md`](docs/interactive_demo.md) |
 | [`figures/fig1_concept_driven_elicitation_design.png`](figures/fig1_concept_driven_elicitation_design.png) | Concept-driven, scenario-based elicitation design (Fig. 1 in the paper) |
 | [`notebook/Educational_AI_Governance_Reflection_Prototype.ipynb`](notebook/Educational_AI_Governance_Reflection_Prototype.ipynb) | Prototype source code (Streamlit app, runs via Google Colab + ngrok) |
 | [`screenshots/`](screenshots/) | Screenshots of the prototype interface in use |
